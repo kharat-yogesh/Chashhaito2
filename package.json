@@ -1,0 +1,18 @@
+{
+  "name": "cashhaito",
+  "private": true,
+  "version": "3.0.0",
+  "description": "CashHaiTo - cash <-> PhonePe exchange. frontend/ = React website, backend/ = Node API + MySQL.",
+  "workspaces": ["frontend", "backend"],
+  "engines": { "node": ">=18.18" },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,cyan \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "db:init": "npm run db:init -w backend",
+    "db:demo": "npm run db:demo -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
